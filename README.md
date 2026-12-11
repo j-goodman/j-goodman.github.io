@@ -18,6 +18,8 @@ python3 -m http.server 8000
 
 Then visit <http://localhost:8000>.
 
+To link directly to the illustration work, append `#illustration` to the site URL.
+
 ## Deploy to GitHub Pages
 
 Push this folder to a GitHub repository and enable GitHub Pages from the repository settings. A static site is all that is required.

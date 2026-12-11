@@ -51,7 +51,19 @@ function setView(target) {
 
 viewTriggers.forEach((trigger) => {
   trigger.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return
+    }
+
     const target = trigger.dataset.viewTarget
+
+    if (target === 'home' || target === 'selected-work-home' || target === 'about' || target === 'contact' ||
+        viewPanels.some((panel) => panel.dataset.view === target)) {
+      const hash = `#${target === 'home' ? 'top' : target}`
+      if (window.location.hash !== hash) {
+        window.history.pushState(null, '', hash)
+      }
+    }
 
     if (target === 'home') {
       event.preventDefault()
@@ -91,6 +103,18 @@ viewTriggers.forEach((trigger) => {
 
 const initialView = window.location.hash.slice(1)
 setView(viewPanels.some((panel) => panel.dataset.view === initialView) ? initialView : 'home')
+
+window.addEventListener('hashchange', () => {
+  const target = window.location.hash.slice(1)
+  const isView = viewPanels.some((panel) => panel.dataset.view === target)
+  setView(isView ? target : 'home')
+
+  if (isView || !target || target === 'top') {
+    window.scrollTo({ top: 0 })
+  } else {
+    document.getElementById(target)?.scrollIntoView({ block: 'start' })
+  }
+})
 
 if (initialView === 'illustration') {
   document.querySelectorAll('#view-illustration .art-grid-collapsible').forEach((grid) => {
