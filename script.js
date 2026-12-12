@@ -41,6 +41,13 @@ function setView(target) {
   viewPanels.forEach((panel) => {
     const isActive = panel.dataset.view === target
     panel.hidden = !isActive
+
+    if (!isActive && panel.dataset.view === 'illustration') {
+      const reel = panel.querySelector('.animation-reel')
+      if (reel) {
+        reel.open = false
+      }
+    }
   })
 
   viewTriggers.forEach((trigger) => {
@@ -116,11 +123,13 @@ window.addEventListener('hashchange', () => {
   }
 })
 
-if (initialView === 'illustration') {
-  document.querySelectorAll('#view-illustration .art-grid-collapsible').forEach((grid) => {
-    grid.classList.remove('is-collapsed')
+document.querySelectorAll('.animation-reel').forEach((reel) => {
+  reel.addEventListener('toggle', () => {
+    if (!reel.open) {
+      reel.querySelector('video')?.pause()
+    }
   })
-}
+})
 
 document.querySelectorAll('.visual-work-toggle').forEach((button) => {
   const artGrid = button.closest('.illustration-card')?.querySelector('.art-grid')

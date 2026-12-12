@@ -543,9 +543,9 @@ h3 {
   object-fit: cover;
 }
 
-.visual-work-toggle {
+.visual-work-toggle,
+.animation-reel summary {
   margin-top: 1rem;
-  margin-left: auto;
   display: inline-block;
   border: 1px solid var(--border);
   background: var(--panel-strong);
@@ -557,9 +557,35 @@ h3 {
   cursor: pointer;
 }
 
+.visual-work-toggle {
+  margin-left: auto;
+}
+
+.animation-reel summary {
+  margin-top: 0;
+  list-style: none;
+}
+
+.animation-reel summary::-webkit-details-marker {
+  display: none;
+}
+
+.animation-reel summary::after {
+  content: " +";
+}
+
+.animation-reel[open] summary::after {
+  content: " −";
+}
+
+.animation-reel .project-card {
+  margin-top: 1rem;
+}
+
 .button:focus-visible,
 .text-button:focus-visible,
 .visual-work-toggle:focus-visible,
+.animation-reel summary:focus-visible,
 .main-nav a:focus-visible,
 .contact-links a:focus-visible,
 .mini-links a:focus-visible,
